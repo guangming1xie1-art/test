@@ -1,4 +1,16 @@
+"use client";
+
+import { useState } from "react";
+import { getTranslation } from "./i18n";
+
 export default function Home() {
+  const [language, setLanguage] = useState<string>(() => {
+    if (typeof window === "undefined") return "en";
+    return navigator.language.startsWith("zh") ? "zh" : "en";
+  });
+
+  const greeting = getTranslation(language, "greeting");
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 py-32 px-16 bg-white dark:bg-black">
@@ -40,8 +52,30 @@ export default function Home() {
         </svg>
         <div className="flex flex-col items-center text-center">
           <h1 className="max-w-xs text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Ready for your first task
+            {greeting}
           </h1>
+          <div className="mt-6 flex gap-2">
+            <button
+              onClick={() => setLanguage("en")}
+              className={`px-3 py-1 rounded text-sm font-medium ${
+                language === "en"
+                  ? "bg-black text-white dark:bg-white dark:text-black"
+                  : "bg-gray-200 text-black dark:bg-gray-700 dark:text-white"
+              }`}
+            >
+              English
+            </button>
+            <button
+              onClick={() => setLanguage("zh")}
+              className={`px-3 py-1 rounded text-sm font-medium ${
+                language === "zh"
+                  ? "bg-black text-white dark:bg-white dark:text-black"
+                  : "bg-gray-200 text-black dark:bg-gray-700 dark:text-white"
+              }`}
+            >
+              中文
+            </button>
+          </div>
         </div>
       </main>
     </div>
